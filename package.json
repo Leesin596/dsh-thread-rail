@@ -1,0 +1,77 @@
+{
+  "name": "dsh-thread-rail",
+  "version": "0.1.3",
+  "description": "A compact, searchable turn rail for DSH conversations with hover previews, active-turn tracking and deep-history jumps.",
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.png",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "icon.png"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js",
+    "test": "node --test test/host.test.mjs test/client.test.mjs"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "conversation",
+    "navigation",
+    "ui"
+  ],
+  "author": "Leesin596 (https://github.com/Leesin596)",
+  "license": "MIT",
+  "homepage": "https://github.com/Leesin596/dsh-thread-rail#readme",
+  "bugs": {
+    "url": "https://github.com/Leesin596/dsh-thread-rail/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Leesin596/dsh-thread-rail.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    },
+    "install": {
+      "preferred": "tarball",
+      "tarball": "https://github.com/Leesin596/dsh-thread-rail/releases/latest/download/dsh-thread-rail.tgz",
+      "git": "https://github.com/Leesin596/dsh-thread-rail.git"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-rc.1 <0.3.0",
+      "profiles": [
+        "desktop",
+        "web"
+      ]
+    }
+  },
+  "devDependencies": {
+    "jsdom": "29.1.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
